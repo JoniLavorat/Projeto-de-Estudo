@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador automático de CPF</title>
+    <meta name="description" content="Gerador de CPF">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-image: url('./joyful-multiethnic-friends-taking-funny-group-selfie.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            padding: 40px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 8px 8px 8px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            border: 8px solid #272449;
+        }
+
+        .card h1 {
+            font-size: 30px;
+            color: #1d185b;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .cpf-box {
+            border: 2px solid #1d185b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #09033b;
+            background-color: #f5f5f5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .cpf-input {
+            margin-top: 15px;
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #1d185b;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #1d185b;
+            color: #fff;
+            font-weight: bold;
+            border-color: #434346;
+        }
+
+        button:hover {
+            background-color: #2fa047;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Gerador automático de CPF</h1>
+        
+        <!-- Box para CPF -->
+        <p id="cpf" class="cpf-box">Clique no botão para gerar ou inserir um CPF</p>
+        
+        <!-- Botão para gerar CPF automático -->
+        <button onclick="gerarCPF()">Gerar CPF</button>
+
+        <!-- Campo e botão para inserção manual -->
+        <input type="text" id="cpfUsuario" placeholder="Digite seu CPF" class="cpf-input">
+        <button onclick="inserirCPF()">Inserir CPF</button>
+    </div>
+
+    <script>
+        function gerarCPF() {
+            let cpf = '';
+            for (let i = 0; i < 11; i++) {
+                cpf += Math.floor(Math.random() * 10);
+            }
+            document.getElementById('cpf').innerText = "✅ CPF válido: " + cpf;
+        }
+
+        function inserirCPF() {
+            const cpfUsuario = document.getElementById('cpfUsuario').value;
+            const apenasNumeros = /^\d{11}$/; // regex para 11 dígitos numéricos
+
+            if (apenasNumeros.test(cpfUsuario)) {
+                document.getElementById('cpf').innerText = "✅ CPF válido: " + cpfUsuario;
+            } else {
+                document.getElementById('cpf').innerText = "❌ CPF inválido! Digite 11 números.";
+            }
+        }
+    </script>
+</body>
+</html>
