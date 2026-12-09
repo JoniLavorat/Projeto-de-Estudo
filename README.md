@@ -1,4 +1,4 @@
-# Estudos de CPF — Python, HTML e CSS
+# Estudos de CPF — Python, HTML, CSS e JavaScript
 
 Repositório de exercícios práticos sobre algoritmos, geração de números de CPF para teste, validação dos dígitos verificadores e estruturação de páginas web.
 
@@ -14,7 +14,10 @@ Repositório de exercícios práticos sobre algoritmos, geração de números de
 ├── html/
 │   └── aula2.html
 ├── css/
+│   ├── style.css
 │   └── aula2.css
+├── javascript/
+│   └── app.js
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
@@ -26,15 +29,16 @@ Repositório de exercícios práticos sobre algoritmos, geração de números de
 | Pasta | Arquivos | Objetivo |
 |---|---|---|
 | `python/` | `aula2.py`, `test_cpf.py` | Geração, validação e testes automatizados |
-| `html/` | `aula2.html` | Interface web para demonstração |
-| `css/` | `aula2.css` | Exercício separado de estilização CSS |
-| `.github/workflows/` | `tests.yml` | Execução automática dos testes |
+| `html/` | `aula2.html` | Estrutura da interface web |
+| `css/` | `style.css`, `aula2.css` | Estilos da interface e exercício de CSS |
+| `javascript/` | `app.js` | Geração e validação no navegador |
+| `.github/workflows/` | `tests.yml` | Execução automática dos testes Python |
 
 ## Executar em Python
 
 Requer Python 3.10 ou superior. Não há dependências externas.
 
-A partir da raiz do repositório:
+A partir da raiz:
 
 ```bash
 python3 python/aula2.py
@@ -42,7 +46,7 @@ python3 python/aula2.py
 
 ## Executar os testes
 
-A partir da raiz do repositório:
+A partir da raiz:
 
 ```bash
 python3 -m unittest discover -s python -v
@@ -52,7 +56,7 @@ O GitHub Actions executa os testes automaticamente a cada push ou pull request n
 
 ## Abrir a interface web
 
-Abra `html/aula2.html` diretamente no navegador. O HTML tem estilos e JavaScript incorporados; o arquivo em `css/aula2.css` é mantido como exercício independente de CSS.
+Abra `html/aula2.html` no navegador. O HTML carrega os estilos de `css/style.css` e o comportamento de `javascript/app.js`. O arquivo `css/aula2.css` é mantido como exercício independente de estilização.
 
 ## Algoritmo dos dígitos verificadores
 
@@ -62,15 +66,6 @@ Abra `html/aula2.html` diretamente no navegador. O HTML tem estilos e JavaScript
 4. O primeiro dígito é anexado à base.
 5. O segundo dígito é calculado com pesos de 11 a 2.
 6. Os dois dígitos calculados são comparados aos dois últimos dígitos informados.
-
-## Conceitos praticados
-
-- funções e laços em Python;
-- manipulação de strings e números;
-- validação de entradas;
-- expressões regulares;
-- HTML e CSS;
-- testes automatizados com `unittest`.
 
 ## Autor
 
