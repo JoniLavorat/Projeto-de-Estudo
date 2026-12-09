@@ -1,75 +1,73 @@
-# Gerador e Validador de CPF em Python
+# Estudos de CPF — Python e interface web
 
-Este projeto implementa um algoritmo para **validação** e **geração de CPFs válidos** utilizando a regra oficial dos dígitos verificadores.  
-O código foi desenvolvido em Python e contém explicações detalhadas de cada etapa do cálculo.
+Repositório de exercícios práticos sobre algoritmos, geração de números de CPF para teste, validação dos dígitos verificadores e estruturação de páginas HTML/CSS.
 
----
+> **Uso responsável:** os CPFs gerados são dados sintéticos para estudo e testes. Um número com dígitos verificadores corretos não comprova a existência, titularidade ou situação cadastral de uma pessoa. Não use esses dados para se passar por alguém nem em cadastros reais.
 
-## 📌 Funcionalidades
+## Conteúdo
 
-- **[Validação de CPF](ca://s?q=Como_validar_um_CPF_em_Python)**  
-  Verifica se um CPF informado é válido, calculando os dois dígitos verificadores e comparando com o CPF original.
+| Arquivo | Objetivo |
+|---|---|
+| `aula2.py` | Gera CPFs sintéticos e valida os dígitos verificadores |
+| `test_cpf.py` | Testes automatizados para a lógica Python |
+| `aula2.html` | Interface web para gerar e validar CPF no navegador |
+| `aula2.css` | Exercício separado de estilização CSS |
 
-- **[Cálculo passo a passo](ca://s?q=Explicacao_do_calculo_dos_digitos_verificadores)**  
-  Demonstra como os dígitos verificadores são obtidos através de multiplicações por pesos regressivos e aplicação da fórmula matemática.
+## Algoritmo dos dígitos verificadores
 
-- **[Versão simplificada](ca://s?q=Forma_simplificada_de_calcular_CPF)**  
-  Uma forma otimizada de calcular os dígitos verificadores usando `sum()` e `enumerate`.
+1. Os nove primeiros dígitos formam a base do cálculo.
+2. Para o primeiro dígito, cada posição é multiplicada por pesos de 10 a 2.
+3. A soma é multiplicada por 10 e dividida por 11; se o resto for maior que 9, usa-se 0.
+4. O primeiro dígito é anexado à base.
+5. O segundo dígito é calculado com pesos de 11 a 2.
+6. Os dois dígitos calculados são comparados aos dois últimos dígitos informados.
 
-- **[Gerador de CPFs válidos](ca://s?q=Gerador_de_CPFS_em_Python)**  
-  Cria CPFs aleatórios válidos, úteis para testes em sistemas que exigem validação de CPF.
+## Executar em Python
 
----
+Requer Python 3.10 ou superior. O projeto não usa dependências externas.
 
-## ⚙️ Como funciona o cálculo do CPF
+```bash
+python3 aula2.py
+```
 
-1. Pega os **9 primeiros dígitos** do CPF.  
-2. Multiplica cada dígito por um **peso regressivo** (10 a 2) e soma os resultados.  
-3. Calcula o **primeiro dígito verificador** com a fórmula:  
-   
+## Executar os testes
 
-\[(soma \cdot 10) \% 11\]
+```bash
+python3 -m unittest discover -v
+```
 
-  
-   Se o resultado for maior que 9, o dígito é 0.  
-4. Adiciona o primeiro dígito aos 9 iniciais, formando **10 dígitos**.  
-5. Repete o processo para calcular o **segundo dígito verificador**, agora com pesos de 11 a 2.  
-6. Compara os dois dígitos calculados com os dois últimos dígitos do CPF original.  
+Os testes cobrem um CPF de referência, dígitos incorretos, sequências repetidas, tamanho inválido e CPFs produzidos pelo gerador.
 
----
+## Abrir a interface web
 
-## 🚀 Exemplo de uso
+Abra `aula2.html` diretamente no navegador. A página não precisa de servidor nem de bibliotecas externas.
 
-### Validação de CPF
-```python
-cpf_enviado = '63992507068'
+A interface:
+- gera números com dígitos verificadores consistentes;
+- aceita CPF com ou sem pontuação;
+- verifica os dígitos verificadores, não apenas a quantidade de caracteres;
+- sinaliza quando o número informado não passa na verificação matemática.
 
-digitos = [int(x) for x in cpf_enviado[:9]]
+## Estrutura
 
-for i in [10, 11]:
-    soma = sum(d * (i - idx) for idx, d in enumerate(digitos))
-    resto = (soma * 10) % 11
-    digitos.append(resto if resto <= 9 else 0)
+```text
+.
+├── aula2.py
+├── aula2.html
+├── aula2.css
+├── test_cpf.py
+└── README.md
+```
 
-cpf_gerado = "".join(map(str, digitos))
-print("O CPF é válido" if cpf_enviado == cpf_gerado else "O CPF é inválido")
+## Conceitos praticados
 
+- laços e funções em Python;
+- manipulação de strings e números;
+- validação de entradas;
+- expressões regulares;
+- funções JavaScript e manipulação do DOM;
+- testes automatizados com `unittest`.
 
-import random
+## Autor
 
-for _ in range(5):
-    nove_digitos = ''.join(str(random.randint(0, 9)) for _ in range(9))
-
-    # Primeiro dígito verificador
-    soma = sum(int(d) * (10 - idx) for idx, d in enumerate(nove_digitos))
-    digito_1 = (soma * 10) % 11
-    digito_1 = digito_1 if digito_1 <= 9 else 0
-
-    # Segundo dígito verificador
-    dez_digitos = nove_digitos + str(digito_1)
-    soma = sum(int(d) * (11 - idx) for idx, d in enumerate(dez_digitos))
-    digito_2 = (soma * 10) % 11
-    digito_2 = digito_2 if digito_2 <= 9 else 0
-
-    cpf_gerado = f"{nove_digitos}{digito_1}{digito_2}"
-    print(cpf_gerado)
+**Walter Lavorat** — [@JoniLavorat](https://github.com/JoniLavorat)
