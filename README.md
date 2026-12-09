@@ -1,17 +1,58 @@
-# Estudos de CPF — Python e interface web
+# Estudos de CPF — Python, HTML e CSS
 
-Repositório de exercícios práticos sobre algoritmos, geração de números de CPF para teste, validação dos dígitos verificadores e estruturação de páginas HTML/CSS.
+Repositório de exercícios práticos sobre algoritmos, geração de números de CPF para teste, validação dos dígitos verificadores e estruturação de páginas web.
 
 > **Uso responsável:** os CPFs gerados são dados sintéticos para estudo e testes. Um número com dígitos verificadores corretos não comprova a existência, titularidade ou situação cadastral de uma pessoa. Não use esses dados para se passar por alguém nem em cadastros reais.
 
+## Estrutura por tecnologia
+
+```text
+.
+├── python/
+│   ├── aula2.py
+│   └── test_cpf.py
+├── html/
+│   └── aula2.html
+├── css/
+│   └── aula2.css
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+└── README.md
+```
+
 ## Conteúdo
 
-| Arquivo | Objetivo |
-|---|---|
-| `aula2.py` | Gera CPFs sintéticos e valida os dígitos verificadores |
-| `test_cpf.py` | Testes automatizados para a lógica Python |
-| `aula2.html` | Interface web para gerar e validar CPF no navegador |
-| `aula2.css` | Exercício separado de estilização CSS |
+| Pasta | Arquivos | Objetivo |
+|---|---|---|
+| `python/` | `aula2.py`, `test_cpf.py` | Geração, validação e testes automatizados |
+| `html/` | `aula2.html` | Interface web para demonstração |
+| `css/` | `aula2.css` | Exercício separado de estilização CSS |
+| `.github/workflows/` | `tests.yml` | Execução automática dos testes |
+
+## Executar em Python
+
+Requer Python 3.10 ou superior. Não há dependências externas.
+
+A partir da raiz do repositório:
+
+```bash
+python3 python/aula2.py
+```
+
+## Executar os testes
+
+A partir da raiz do repositório:
+
+```bash
+python3 -m unittest discover -s python -v
+```
+
+O GitHub Actions executa os testes automaticamente a cada push ou pull request na branch `main`.
+
+## Abrir a interface web
+
+Abra `html/aula2.html` diretamente no navegador. O HTML tem estilos e JavaScript incorporados; o arquivo em `css/aula2.css` é mantido como exercício independente de CSS.
 
 ## Algoritmo dos dígitos verificadores
 
@@ -22,50 +63,13 @@ Repositório de exercícios práticos sobre algoritmos, geração de números de
 5. O segundo dígito é calculado com pesos de 11 a 2.
 6. Os dois dígitos calculados são comparados aos dois últimos dígitos informados.
 
-## Executar em Python
-
-Requer Python 3.10 ou superior. O projeto não usa dependências externas.
-
-```bash
-python3 aula2.py
-```
-
-## Executar os testes
-
-```bash
-python3 -m unittest discover -v
-```
-
-Os testes cobrem um CPF de referência, dígitos incorretos, sequências repetidas, tamanho inválido e CPFs produzidos pelo gerador.
-
-## Abrir a interface web
-
-Abra `aula2.html` diretamente no navegador. A página não precisa de servidor nem de bibliotecas externas.
-
-A interface:
-- gera números com dígitos verificadores consistentes;
-- aceita CPF com ou sem pontuação;
-- verifica os dígitos verificadores, não apenas a quantidade de caracteres;
-- sinaliza quando o número informado não passa na verificação matemática.
-
-## Estrutura
-
-```text
-.
-├── aula2.py
-├── aula2.html
-├── aula2.css
-├── test_cpf.py
-└── README.md
-```
-
 ## Conceitos praticados
 
-- laços e funções em Python;
+- funções e laços em Python;
 - manipulação de strings e números;
 - validação de entradas;
 - expressões regulares;
-- funções JavaScript e manipulação do DOM;
+- HTML e CSS;
 - testes automatizados com `unittest`.
 
 ## Autor
